@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tin Can Willy</title>
+<meta name="description" content="Tin Can Willy: from a bag of cans to a scrap yard empire. A pixel-art game for iPhone.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #1b1622; --panel: #241d2d; --ink: #f4efe6; --muted: #b8b0c2; --gold: #ffe27a; --green: #7dff9a; }
+  @media (prefers-color-scheme: light) { :root { --bg: #fff8ec; --panel: #ffffff; --ink: #1d1620; --muted: #5a5560; --gold: #b8402e; --green: #1f7a3a; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+  header { display: flex; gap: 18px; align-items: center; }
+  header img { width: 96px; height: 96px; border-radius: 22px; image-rendering: pixelated; flex: none; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; color: var(--gold); }
+  .tag { margin: 6px 0 0; color: var(--muted); }
+  .shots { display: grid; gap: 12px; margin: 28px 0; }
+  .shots img { width: 100%; border-radius: 12px; display: block; image-rendering: pixelated; }
+  h2 { font-size: 20px; margin: 28px 0 8px; color: var(--green); }
+  ul { padding-left: 20px; }
+  nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  nav a { background: var(--panel); color: var(--ink); text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid #ffffff22; font-weight: 600; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Tin Can Willy app icon: Bill with his bag of cans">
+    <div>
+      <h1>Tin Can Willy</h1>
+      <p class="tag">From a bag of cans to a scrap yard empire. A pixel-art game for iPhone.</p>
+    </div>
+  </header>
+
+  <div class="shots">
+    <img src="screenshot-street.jpg" alt="Bill fighting a street thug next to a hot dog cart in Los Angeles">
+    <img src="screenshot-yard.jpg" alt="Willy's scrap yard with customers in line and a thief at the can pile">
+  </div>
+
+  <p>Bill got kicked out of his house. He isn't giving up. Collect cans on the streets of Los Angeles, San Diego and Las Vegas, buy a truck and buy cans by the bagful, then run your own scrap yard and keep it in business for 10 days.</p>
+
+  <h2>Free to start</h2>
+  <ul>
+    <li>Play the street, the truck and the first 3 days of the scrap yard for free.</li>
+    <li>One optional purchase unlocks scrap yard days 4 to 10. No ads. No subscriptions.</li>
+    <li>Plays offline. No data collected.</li>
+  </ul>
+
+  <nav>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+
+  <footer>© 2026 Doug Lamb. Coming soon to the App Store.</footer>
+</main>
+</body>
+</html>
