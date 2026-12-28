@@ -4,56 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tin Can Willy</title>
-<meta name="description" content="Tin Can Willy: from a bag of cans to a scrap yard empire. A pixel-art game for iPhone.">
+<meta name="description" content="The Tin Can Willy games for iPhone: Can Empire and Ship Shape.">
 <link rel="icon" href="icon.png">
 <style>
-  :root { --bg: #1b1622; --panel: #241d2d; --ink: #f4efe6; --muted: #b8b0c2; --gold: #ffe27a; --green: #7dff9a; }
-  @media (prefers-color-scheme: light) { :root { --bg: #fff8ec; --panel: #ffffff; --ink: #1d1620; --muted: #5a5560; --gold: #b8402e; --green: #1f7a3a; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
-  header { display: flex; gap: 18px; align-items: center; }
-  header img { width: 96px; height: 96px; border-radius: 22px; image-rendering: pixelated; flex: none; }
-  h1 { margin: 0; font-size: 34px; line-height: 1.1; color: var(--gold); }
-  .tag { margin: 6px 0 0; color: var(--muted); }
-  .shots { display: grid; gap: 12px; margin: 28px 0; }
-  .shots img { width: 100%; border-radius: 12px; display: block; image-rendering: pixelated; }
-  h2 { font-size: 20px; margin: 28px 0 8px; color: var(--green); }
-  ul { padding-left: 20px; }
-  nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-  nav a { background: var(--panel); color: var(--ink); text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid #ffffff22; font-weight: 600; }
-  footer { margin-top: 36px; color: var(--muted); font-size: 14px; }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  h1, h2, .btn { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Impact, sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1; }
+  header { grid-row: 1; } .games { grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; } footer { grid-row: 3; }
+  .empire .art img { object-position: 30% 100%; }
+  .tile { position: relative; min-height: 0; min-width: 0; }
+  .art img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px; font-size: 18px; text-decoration: none; white-space: nowrap; }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 32px; padding: 10px 16px; font-size: 15px; }
+  footer a { color: inherit; display: inline-block; padding: 8px 6px; }
+  footer b { margin-right: 4px; }
+  a:focus-visible { outline: 3px solid #5ea0ff; outline-offset: 2px; }
+  @media (max-width: 700px) { .games { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .btn { font-size: 16px; padding: 0 14px; } footer { font-size: 14px; gap: 0 20px; padding: 6px 10px; } footer a { padding: 7px 4px; } }
+
+  /* two shipping containers hanging from Willy's crane */
+  body { background: linear-gradient(#4d9fd6, #a9d3e6 55%, #f6dba6); color: #1a1420; }
+  header { background: repeating-linear-gradient(90deg, #f0b32e 0 58px, #d9981f 58px 64px); border-bottom: 5px solid #1a1420; box-shadow: inset 0 5px #ffdf86; padding: 14px 24px; display: flex; align-items: baseline; justify-content: center; gap: 18px; }
+  header h1 { font-size: 44px; } header p { font-weight: 700; }
+  .games { gap: 48px; padding: 0 48px 26px; max-width: 1360px; width: 100%; margin: 0 auto; }
+  .tile { margin-top: 62px; border: 5px solid #1a1420; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 14px; color: #fff; }
+  .tile::before, .tile::after { content: ""; position: absolute; bottom: calc(100% + 5px); height: 60px; width: 5px; background: #1a1420; } .tile::before { left: 14%; } .tile::after { right: 14%; }
+  .empire { background: repeating-linear-gradient(90deg, #b63a2c 0 14px, #a12f23 14px 20px, #8a261c 20px 24px); } .ship { background: repeating-linear-gradient(90deg, #2468ad 0 14px, #1d5a99 14px 20px, #174b82 20px 24px); }
+  .art { flex: 1 0 110px; min-height: 110px; position: relative; border: 5px solid #1a1420; } .art img { position: absolute; inset: 0; }
+  .info { background: #1a1420; padding: 14px 16px; display: flex; align-items: center; gap: 16px; } .words { flex: 1; min-width: 0; }
+  h2 { font-size: clamp(30px, 3.2vw, 44px); } h2 span { display: block; font-size: .48em; color: #ffc93d; margin-bottom: 3px; } .words p { margin-top: 5px; color: #e6e0ee; }
+  .btn { background: #ffc93d; color: #1a1420; } .soon { background: none; color: #ffc93d; border: 2px solid #ffc93d; }
+  footer { background: #1a1420; color: #fff; }
+  @media (max-width: 1000px) { .info { flex-wrap: wrap; } .words { flex-basis: 100%; } }
+  @media (max-width: 700px) { header { padding: 9px 12px; gap: 10px; } header h1 { font-size: 28px; } header p { font-size: 14px; } .games { padding: 0 16px 12px; gap: 0; } .tile { margin-top: 24px; padding: 8px; gap: 8px; border-width: 4px; } .tile::before, .tile::after { height: 24px; } .art { border-width: 4px; } .info { padding: 8px 10px; gap: 8px; flex-wrap: nowrap; } .words { flex-basis: 0; } h2 { font-size: 26px; } .words p { display: none; } .btn { font-size: 15px; padding: 0 10px; white-space: normal; text-align: center; max-width: 130px; } }
+
+  @media (max-width: 370px) { header p { display: none; } h2 { font-size: 22px; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.png" alt="Tin Can Willy app icon: Bill with his bag of cans">
-    <div>
-      <h1>Tin Can Willy</h1>
-      <p class="tag">From a bag of cans to a scrap yard empire. A pixel-art game for iPhone.</p>
+<header><h1>Tin Can Willy</h1><p>Two games for iPhone</p></header>
+<main class="games">
+  <article class="tile empire">
+    <div class="art"><img src="empire.jpg" alt="Willy fighting on a Los Angeles street beside a hot dog cart"></div>
+    <div class="info">
+      <div class="words"><h2><span>Tin Can Willy:</span> Can Empire</h2><p>Turn cans into an empire.</p></div>
+      <a class="btn" href="https://apps.apple.com/us/app/tin-can-willy/id6846898432">Get it on the App Store</a>
     </div>
-  </header>
-
-  <div class="shots">
-    <img src="screenshot-street.jpg" alt="Bill fighting a street thug next to a hot dog cart in Los Angeles">
-    <img src="screenshot-yard.jpg" alt="Willy's scrap yard with customers in line and a thief at the can pile">
-  </div>
-
-  <p>Bill got kicked out of his house. He isn't giving up. Collect cans on the streets of Los Angeles, San Diego and Las Vegas, buy a truck and buy cans by the bagful, then run your own scrap yard and keep it in business for 10 days.</p>
-
-  <h2>Free to start</h2>
-  <ul>
-    <li>Play the street, the truck and the first 3 days of the scrap yard for free.</li>
-    <li>One optional purchase unlocks scrap yard days 4 to 10. No ads. No subscriptions.</li>
-    <li>Plays offline. No data collected.</li>
-  </ul>
-
-  <nav>
-    <a href="support.html">Support</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </nav>
-
-  <footer>© 2026 Doug Lamb. Coming soon to the App Store.</footer>
+  </article>
+  <article class="tile ship">
+    <div class="art"><img src="shipshape/dock.jpg" alt="Willy's dock, with a crane, a truck, a yellow loader and a cargo ship"></div>
+    <div class="info">
+      <div class="words"><h2><span>Tin Can Willy:</span> Ship Shape</h2><p>Load the ship. Keep your cash.</p></div>
+      <span class="btn soon">Coming soon</span>
+    </div>
+  </article>
 </main>
+<footer>
+  <span><b>Can Empire</b> <a href="support.html">Support</a> <a href="privacy.html">Privacy</a></span>
+  <span><b>Ship Shape</b> <a href="shipshape/support.html">Support</a> <a href="shipshape/privacy.html">Privacy</a></span>
+  <span>© 2026 Doug Lamb</span>
+</footer>
 </body>
 </html>
